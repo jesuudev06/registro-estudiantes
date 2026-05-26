@@ -1,0 +1,19 @@
+using Microsoft.EntityFrameworkCore;
+using StudentRegistration.Application.DTOs.Subjects;
+using StudentRegistration.Application.Interfaces;
+using StudentRegistration.Infrastructure.Data;
+
+namespace StudentRegistration.Application.Services;
+
+public class SubjectService(AppDbContext db) : ISubjectService
+{
+    public async Task<List<SubjectDto>> GetAllAsync()
+    {
+        return await db.Subjects
+            .Include(s => s.ProfessorSubjects).ThenInclude(ps => ps.Professor)
+            .Select(s => new SubjectDto(
+                s.Id, s.Name, s.Credits,
+                s.ProfessorSubjects.FirstOrDefault()!.Professor.Name))
+            .ToListAsync();
+    }
+}

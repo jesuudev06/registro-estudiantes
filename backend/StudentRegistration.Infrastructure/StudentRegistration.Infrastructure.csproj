@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
-    <ProjectReference Include="..\StudentRegistration.Application\StudentRegistration.Application.csproj" />
+    <ProjectReference Include="..\StudentRegistration.Domain\StudentRegistration.Domain.csproj" />
   </ItemGroup>
 
   <ItemGroup>
