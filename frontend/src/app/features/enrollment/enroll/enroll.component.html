@@ -1,0 +1,34 @@
+<p-toast />
+<div class="p-6 max-w-5xl mx-auto">
+  <h1 class="text-2xl font-bold mb-2 flex items-center gap-2">
+    <i class="ri-book-open-line text-primary-600"></i> Materias Disponibles
+  </h1>
+  <p class="text-gray-500 mb-6">Selecciona hasta 3 materias. No puedes elegir dos materias del mismo profesor.</p>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+    @for (subject of subjects(); track subject.id) {
+      <p-card [styleClass]="isEnrolled(subject.id) ? 'border-2 border-green-400' : ''">
+        <h3 class="font-bold text-lg">{{ subject.name }}</h3>
+        <p class="text-sm text-gray-500 mt-1">
+          <i class="ri-user-star-line"></i> {{ subject.professorName }}
+        </p>
+        <p class="text-primary-600 font-medium mt-1">{{ subject.credits }} créditos</p>
+
+        <ng-template pTemplate="footer">
+          @if (isEnrolled(subject.id)) {
+            <div class="flex gap-2 items-center">
+              <p-tag value="Inscrito" severity="success" />
+              <p-button icon="ri-delete-bin-line" severity="danger" size="small" [text]="true"
+                        (onClick)="unenroll(subject.id)" />
+            </div>
+          } @else {
+            <p-button label="Inscribirse" icon="ri-add-line" size="small"
+                      [disabled]="!canEnroll(subject)"
+                      [loading]="loading() === subject.id"
+                      (onClick)="enroll(subject.id)" />
+          }
+        </ng-template>
+      </p-card>
+    }
+  </div>
+</div>

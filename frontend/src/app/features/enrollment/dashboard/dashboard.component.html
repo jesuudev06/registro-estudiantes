@@ -1,0 +1,54 @@
+<div class="p-6 max-w-4xl mx-auto">
+  <h1 class="text-2xl font-bold mb-2 flex items-center gap-2">
+    <i class="ri-dashboard-line text-primary-600"></i> Mi Panel
+  </h1>
+
+  <div class="mb-6">
+    <div class="flex items-center justify-between mb-2">
+      <span class="font-medium">Créditos: {{ totalCredits() }} / 9</span>
+      <p-tag [value]="totalCredits() === 9 ? 'Completo' : 'En Progreso'"
+             [severity]="totalCredits() === 9 ? 'success' : 'warn'" />
+    </div>
+    <p-progressbar [value]="(totalCredits() / 9) * 100" [showValue]="false" />
+  </div>
+
+  @if (enrollments().length === 0) {
+    <div class="text-center py-12 text-gray-500">
+      <i class="ri-book-open-line text-5xl block mb-3"></i>
+      <p>Aún no te has inscrito en ninguna materia.</p>
+      <a routerLink="/enroll">
+        <p-button label="Inscribirse ahora" icon="ri-add-line" styleClass="mt-4" />
+      </a>
+    </div>
+  }
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+    @for (enrollment of enrollments(); track enrollment.id) {
+      <p-card>
+        <ng-template pTemplate="header">
+          <div class="px-4 pt-4">
+            <i class="ri-book-2-line text-primary-600 text-2xl"></i>
+          </div>
+        </ng-template>
+        <h3 class="font-bold text-lg">{{ enrollment.subject.name }}</h3>
+        <p class="text-gray-500 text-sm mt-1">
+          <i class="ri-user-star-line"></i> {{ enrollment.subject.professorName }}
+        </p>
+        <p class="text-primary-600 font-medium mt-2">{{ enrollment.subject.credits }} créditos</p>
+        <ng-template pTemplate="footer">
+          <a [routerLink]="['/subjects', enrollment.subject.id, 'classmates']">
+            <p-button label="Ver Compañeros" icon="ri-team-line" severity="secondary" size="small" />
+          </a>
+        </ng-template>
+      </p-card>
+    }
+  </div>
+
+  @if (enrollments().length < 3) {
+    <div class="mt-6">
+      <a routerLink="/enroll">
+        <p-button label="Agregar Materia" icon="ri-add-circle-line" />
+      </a>
+    </div>
+  }
+</div>
