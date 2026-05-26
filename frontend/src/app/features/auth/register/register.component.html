@@ -1,0 +1,52 @@
+<p-toast />
+<div class="flex items-center justify-center min-h-screen bg-gray-50">
+  <div class="bg-white p-8 rounded-xl shadow-lg w-full max-w-lg">
+    <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+      <i class="ri-user-add-line text-primary-600"></i> Crear Cuenta
+    </h2>
+    <form [formGroup]="form" (ngSubmit)="submit()" class="flex flex-col gap-4">
+      <div class="grid grid-cols-2 gap-4">
+        <div class="flex flex-col gap-1">
+          <label class="font-medium">Primer Nombre *</label>
+          <input pInputText formControlName="firstName" placeholder="Primer nombre" />
+        </div>
+        <div class="flex flex-col gap-1">
+          <label class="font-medium">Segundo Nombre</label>
+          <input pInputText formControlName="middleName" placeholder="Segundo nombre (opcional)" />
+        </div>
+        <div class="flex flex-col gap-1">
+          <label class="font-medium">Primer Apellido *</label>
+          <input pInputText formControlName="lastName" placeholder="Primer apellido" />
+        </div>
+        <div class="flex flex-col gap-1">
+          <label class="font-medium">Segundo Apellido</label>
+          <input pInputText formControlName="secondLastName" placeholder="Segundo apellido (opcional)" />
+        </div>
+      </div>
+      <div class="flex flex-col gap-1">
+        <label class="font-medium">Correo electrónico *</label>
+        <input pInputText formControlName="email" type="email" placeholder="correo@ejemplo.com" />
+      </div>
+      <div class="flex flex-col gap-1">
+        <label class="font-medium">Teléfono</label>
+        <input pInputText formControlName="phone" placeholder="Teléfono (opcional)" />
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div class="flex flex-col gap-1">
+          <label class="font-medium">Tipo de Documento *</label>
+          <p-select formControlName="documentTypeId" [options]="documentTypes" placeholder="Seleccionar tipo" />
+        </div>
+        <div class="flex flex-col gap-1">
+          <label class="font-medium">Número de Documento *</label>
+          <input pInputText formControlName="documentNumber" placeholder="Número de documento" />
+        </div>
+      </div>
+      <div class="flex flex-col gap-1">
+        <label class="font-medium">Contraseña *</label>
+        <p-password formControlName="password" [feedback]="true" placeholder="Mín. 6 caracteres" />
+      </div>
+      <p-button type="submit" label="Registrarse" icon="ri-user-add-line" [loading]="loading" styleClass="w-full" />
+      <p class="text-center text-sm">¿Ya tienes cuenta? <a routerLink="/login" class="text-primary-600 hover:underline">Iniciar sesión</a></p>
+    </form>
+  </div>
+</div>
