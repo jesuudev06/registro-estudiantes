@@ -13,7 +13,8 @@ import { Subject } from '../../../core/models/subject.model';
   standalone: true,
   imports: [CardModule, ButtonModule, TagModule, ToastModule],
   providers: [MessageService],
-  templateUrl: './enroll.component.html'
+  templateUrl: './enroll.component.html',
+  styleUrl: './enroll.component.css'
 })
 export class EnrollComponent implements OnInit {
   private enrollmentService = inject(EnrollmentService);

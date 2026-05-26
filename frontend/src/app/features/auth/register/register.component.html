@@ -1,52 +1,94 @@
 <p-toast />
-<div class="flex items-center justify-center min-h-screen bg-gray-50">
-  <div class="bg-white p-8 rounded-xl shadow-lg w-full max-w-lg">
-    <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
-      <i class="ri-user-add-line text-primary-600"></i> Crear Cuenta
-    </h2>
-    <form [formGroup]="form" (ngSubmit)="submit()" class="flex flex-col gap-4">
-      <div class="grid grid-cols-2 gap-4">
-        <div class="flex flex-col gap-1">
-          <label class="font-medium">Primer Nombre *</label>
-          <input pInputText formControlName="firstName" placeholder="Primer nombre" />
-        </div>
-        <div class="flex flex-col gap-1">
-          <label class="font-medium">Segundo Nombre</label>
-          <input pInputText formControlName="middleName" placeholder="Segundo nombre (opcional)" />
-        </div>
-        <div class="flex flex-col gap-1">
-          <label class="font-medium">Primer Apellido *</label>
-          <input pInputText formControlName="lastName" placeholder="Primer apellido" />
-        </div>
-        <div class="flex flex-col gap-1">
-          <label class="font-medium">Segundo Apellido</label>
-          <input pInputText formControlName="secondLastName" placeholder="Segundo apellido (opcional)" />
-        </div>
+<div class="flex h-screen">
+
+  <!-- Left: Brand panel -->
+  <div class="hidden lg:flex flex-column justify-content-center align-items-center px-6" style="width: 40%; background: linear-gradient(145deg, #0f172a 0%, #1e3a5f 60%, #1d4ed8 100%);">
+    <div class="flex flex-column align-items-center gap-4 text-center">
+      <div class="flex align-items-center justify-content-center border-round-xl" style="width: 4.5rem; height: 4.5rem; background: rgba(255,255,255,0.1);">
+        <i class="ri-user-add-line text-white" style="font-size: 2.2rem;"></i>
       </div>
-      <div class="flex flex-col gap-1">
-        <label class="font-medium">Correo electrónico *</label>
-        <input pInputText formControlName="email" type="email" placeholder="correo@ejemplo.com" />
+      <div>
+        <h1 class="text-white font-bold m-0 mb-2" style="font-size: 1.8rem; line-height: 1.3;">Crea tu cuenta</h1>
+        <p class="m-0" style="color: rgba(255,255,255,0.6); font-size: 0.95rem; line-height: 1.7; max-width: 260px;">
+          Regístrate y empieza a gestionar tus materias académicas hoy mismo.
+        </p>
       </div>
-      <div class="flex flex-col gap-1">
-        <label class="font-medium">Teléfono</label>
-        <input pInputText formControlName="phone" placeholder="Teléfono (opcional)" />
-      </div>
-      <div class="grid grid-cols-2 gap-4">
-        <div class="flex flex-col gap-1">
-          <label class="font-medium">Tipo de Documento *</label>
-          <p-select formControlName="documentTypeId" [options]="documentTypes" placeholder="Seleccionar tipo" />
-        </div>
-        <div class="flex flex-col gap-1">
-          <label class="font-medium">Número de Documento *</label>
-          <input pInputText formControlName="documentNumber" placeholder="Número de documento" />
-        </div>
-      </div>
-      <div class="flex flex-col gap-1">
-        <label class="font-medium">Contraseña *</label>
-        <p-password formControlName="password" [feedback]="true" placeholder="Mín. 6 caracteres" />
-      </div>
-      <p-button type="submit" label="Registrarse" icon="ri-user-add-line" [loading]="loading" styleClass="w-full" />
-      <p class="text-center text-sm">¿Ya tienes cuenta? <a routerLink="/login" class="text-primary-600 hover:underline">Iniciar sesión</a></p>
-    </form>
+    </div>
   </div>
+
+  <!-- Right: Register form (scrollable) -->
+  <div class="flex-1 flex flex-column justify-content-center align-items-center surface-0 overflow-auto p-4">
+    <div class="w-full py-4" style="max-width: 500px;">
+      <!-- Mobile logo -->
+      <div class="flex align-items-center gap-2 mb-4 lg:hidden">
+        <i class="ri-graduation-cap-fill" style="font-size: 1.4rem; color: var(--primary-color);"></i>
+        <span class="font-bold text-lg text-color">Registro de Estudiantes</span>
+      </div>
+
+      <div class="mb-4">
+        <h2 class="text-color font-bold m-0 mb-1" style="font-size: 1.5rem;">Crear cuenta nueva</h2>
+        <p class="text-color-secondary m-0 text-sm">Completa todos los campos requeridos (*)</p>
+      </div>
+
+      <form [formGroup]="form" (ngSubmit)="submit()" class="flex flex-column gap-4">
+
+        <!-- Name row -->
+        <div class="grid">
+          <div class="col-12 md:col-6 flex flex-column gap-2">
+            <label class="font-semibold text-sm text-color">Primer Nombre *</label>
+            <input pInputText formControlName="firstName" placeholder="Primer nombre" class="w-full" />
+          </div>
+          <div class="col-12 md:col-6 flex flex-column gap-2">
+            <label class="font-semibold text-sm text-color">Segundo Nombre</label>
+            <input pInputText formControlName="middleName" placeholder="Segundo nombre (opcional)" class="w-full" />
+          </div>
+          <div class="col-12 md:col-6 flex flex-column gap-2">
+            <label class="font-semibold text-sm text-color">Primer Apellido *</label>
+            <input pInputText formControlName="lastName" placeholder="Primer apellido" class="w-full" />
+          </div>
+          <div class="col-12 md:col-6 flex flex-column gap-2">
+            <label class="font-semibold text-sm text-color">Segundo Apellido</label>
+            <input pInputText formControlName="secondLastName" placeholder="Segundo apellido (opcional)" class="w-full" />
+          </div>
+        </div>
+
+        <!-- Contact -->
+        <div class="grid">
+          <div class="col-12 md:col-7 flex flex-column gap-2">
+            <label class="font-semibold text-sm text-color">Correo electrónico *</label>
+            <input pInputText formControlName="email" type="email" placeholder="correo@ejemplo.com" class="w-full" />
+          </div>
+          <div class="col-12 md:col-5 flex flex-column gap-2">
+            <label class="font-semibold text-sm text-color">Teléfono</label>
+            <input pInputText formControlName="phone" placeholder="Teléfono (opcional)" class="w-full" />
+          </div>
+        </div>
+
+        <!-- Document -->
+        <div class="grid">
+          <div class="col-12 md:col-5 flex flex-column gap-2">
+            <label class="font-semibold text-sm text-color">Tipo de Documento *</label>
+            <p-select formControlName="documentTypeId" [options]="documentTypes" placeholder="Seleccionar" styleClass="w-full" class="w-full" />
+          </div>
+          <div class="col-12 md:col-7 flex flex-column gap-2">
+            <label class="font-semibold text-sm text-color">Número de Documento *</label>
+            <input pInputText formControlName="documentNumber" placeholder="Número de documento" class="w-full" />
+          </div>
+        </div>
+
+        <!-- Password -->
+        <div class="flex flex-column gap-2">
+          <label class="font-semibold text-sm text-color">Contraseña *</label>
+          <p-password formControlName="password" [feedback]="true" placeholder="Mínimo 6 caracteres" styleClass="w-full" [inputStyleClass]="'w-full'" />
+        </div>
+
+        <p-button type="submit" label="Crear cuenta" icon="ri-user-add-line" [loading]="loading" styleClass="w-full" />
+        <p class="text-center text-sm text-color-secondary m-0">
+          ¿Ya tienes cuenta?
+          <a routerLink="/login" style="color: var(--primary-color); font-weight: 600; text-decoration: none;">Inicia sesión aquí</a>
+        </p>
+      </form>
+    </div>
+  </div>
+
 </div>

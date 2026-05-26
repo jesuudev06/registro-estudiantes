@@ -1,54 +1,117 @@
-<div class="p-6 max-w-4xl mx-auto">
-  <h1 class="text-2xl font-bold mb-2 flex items-center gap-2">
-    <i class="ri-dashboard-line text-primary-600"></i> Mi Panel
-  </h1>
+<div class="p-4 md:p-5">
 
-  <div class="mb-6">
-    <div class="flex items-center justify-between mb-2">
-      <span class="font-medium">Créditos: {{ totalCredits() }} / 9</span>
-      <p-tag [value]="totalCredits() === 9 ? 'Completo' : 'En Progreso'"
-             [severity]="totalCredits() === 9 ? 'success' : 'warn'" />
+  <!-- Page header -->
+  <div class="flex align-items-center justify-content-between mb-5">
+    <div>
+      <h1 class="text-color font-bold m-0 mb-1" style="font-size: 1.6rem;">Mi Panel</h1>
+      <p class="text-color-secondary m-0 text-sm">Resumen de tus inscripciones académicas</p>
     </div>
-    <p-progressbar [value]="(totalCredits() / 9) * 100" [showValue]="false" />
-  </div>
-
-  @if (enrollments().length === 0) {
-    <div class="text-center py-12 text-gray-500">
-      <i class="ri-book-open-line text-5xl block mb-3"></i>
-      <p>Aún no te has inscrito en ninguna materia.</p>
+    @if (enrollments().length < 3) {
       <a routerLink="/enroll">
-        <p-button label="Inscribirse ahora" icon="ri-add-line" styleClass="mt-4" />
+        <p-button label="Agregar Materia" icon="ri-add-circle-line" size="small" />
       </a>
-    </div>
-  }
-
-  <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-    @for (enrollment of enrollments(); track enrollment.id) {
-      <p-card>
-        <ng-template pTemplate="header">
-          <div class="px-4 pt-4">
-            <i class="ri-book-2-line text-primary-600 text-2xl"></i>
-          </div>
-        </ng-template>
-        <h3 class="font-bold text-lg">{{ enrollment.subject.name }}</h3>
-        <p class="text-gray-500 text-sm mt-1">
-          <i class="ri-user-star-line"></i> {{ enrollment.subject.professorName }}
-        </p>
-        <p class="text-primary-600 font-medium mt-2">{{ enrollment.subject.credits }} créditos</p>
-        <ng-template pTemplate="footer">
-          <a [routerLink]="['/subjects', enrollment.subject.id, 'classmates']">
-            <p-button label="Ver Compañeros" icon="ri-team-line" severity="secondary" size="small" />
-          </a>
-        </ng-template>
-      </p-card>
     }
   </div>
 
-  @if (enrollments().length < 3) {
-    <div class="mt-6">
-      <a routerLink="/enroll">
-        <p-button label="Agregar Materia" icon="ri-add-circle-line" />
-      </a>
+  <!-- Stats cards -->
+  <div class="grid mb-5">
+    <div class="col-12 md:col-4">
+      <div class="surface-card border-round-xl p-4 shadow-1 flex align-items-center gap-4">
+        <div class="flex align-items-center justify-content-center border-round-xl flex-none" style="width: 3.2rem; height: 3.2rem; background: var(--blue-50, #eff6ff);">
+          <i class="ri-book-2-fill" style="font-size: 1.4rem; color: var(--primary-color);"></i>
+        </div>
+        <div>
+          <p class="text-color-secondary text-sm m-0 mb-1">Materias inscritas</p>
+          <p class="text-color font-bold m-0" style="font-size: 1.6rem; line-height: 1;">{{ enrollments().length }}<span class="text-color-secondary font-normal text-base">/3</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 md:col-4">
+      <div class="surface-card border-round-xl p-4 shadow-1 flex align-items-center gap-4">
+        <div class="flex align-items-center justify-content-center border-round-xl flex-none" style="width: 3.2rem; height: 3.2rem; background: #f0fdf4;">
+          <i class="ri-award-fill" style="font-size: 1.4rem; color: #16a34a;"></i>
+        </div>
+        <div>
+          <p class="text-color-secondary text-sm m-0 mb-1">Créditos acumulados</p>
+          <p class="text-color font-bold m-0" style="font-size: 1.6rem; line-height: 1;">{{ totalCredits() }}<span class="text-color-secondary font-normal text-base">/9</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 md:col-4">
+      <div class="surface-card border-round-xl p-4 shadow-1 flex align-items-center gap-4">
+        <div class="flex align-items-center justify-content-center border-round-xl flex-none" style="width: 3.2rem; height: 3.2rem;" [style.background]="totalCredits() === 9 ? '#f0fdf4' : '#fefce8'">
+          <i [class]="totalCredits() === 9 ? 'ri-checkbox-circle-fill' : 'ri-time-fill'" [style.color]="totalCredits() === 9 ? '#16a34a' : '#ca8a04'" style="font-size: 1.4rem;"></i>
+        </div>
+        <div>
+          <p class="text-color-secondary text-sm m-0 mb-1">Estado del semestre</p>
+          <p class="font-bold m-0 text-lg" [style.color]="totalCredits() === 9 ? '#16a34a' : '#ca8a04'">
+            {{ totalCredits() === 9 ? 'Completo' : 'En progreso' }}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Progress bar -->
+  @if (enrollments().length > 0) {
+    <div class="surface-card border-round-xl p-4 shadow-1 mb-5">
+      <div class="flex align-items-center justify-content-between mb-3">
+        <span class="font-semibold text-color text-sm">Progreso de créditos</span>
+        <span class="font-bold text-sm" style="color: var(--primary-color);">{{ totalCredits() }} / 9 créditos</span>
+      </div>
+      <p-progressbar [value]="(totalCredits() / 9) * 100" [showValue]="false" styleClass="h-1rem border-round-xl" />
     </div>
   }
+
+  <!-- Subject cards -->
+  @if (enrollments().length === 0) {
+    <div class="surface-card border-round-xl p-6 shadow-1 flex flex-column align-items-center justify-content-center text-center" style="min-height: 280px;">
+      <div class="flex align-items-center justify-content-center border-round-xl mb-4" style="width: 5rem; height: 5rem; background: var(--surface-100);">
+        <i class="ri-book-open-line text-color-secondary" style="font-size: 2.2rem;"></i>
+      </div>
+      <h3 class="text-color font-bold m-0 mb-2">Sin materias inscritas</h3>
+      <p class="text-color-secondary text-sm m-0 mb-4">Aún no te has inscrito en ninguna materia. ¡Empieza ahora!</p>
+      <a routerLink="/enroll">
+        <p-button label="Inscribirse ahora" icon="ri-add-circle-line" />
+      </a>
+    </div>
+  } @else {
+    <div>
+      <h2 class="text-color font-semibold mb-3 m-0" style="font-size: 1rem;">Mis materias</h2>
+      <div class="grid">
+        @for (enrollment of enrollments(); track enrollment.id) {
+          <div class="col-12 md:col-6 lg:col-4">
+            <div class="surface-card border-round-xl shadow-1 overflow-hidden h-full flex flex-column">
+              <!-- Card top accent -->
+              <div class="p-4 pb-3" style="background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-600, #1d4ed8) 100%);">
+                <div class="flex align-items-center gap-2 mb-1">
+                  <i class="ri-book-2-line text-white text-lg"></i>
+                  <span class="text-white font-bold text-xs" style="opacity: 0.8;">MATERIA</span>
+                </div>
+                <h3 class="text-white font-bold m-0" style="font-size: 1.1rem;">{{ enrollment.subject.name }}</h3>
+              </div>
+              <!-- Card body -->
+              <div class="p-4 flex flex-column gap-3 flex-1">
+                <div class="flex align-items-center gap-2 text-color-secondary text-sm">
+                  <i class="ri-user-star-line text-base"></i>
+                  <span>{{ enrollment.subject.professorName }}</span>
+                </div>
+                <div class="flex align-items-center gap-2 text-sm">
+                  <i class="ri-medal-line" style="color: var(--primary-color);"></i>
+                  <span class="font-semibold" style="color: var(--primary-color);">{{ enrollment.subject.credits }} créditos</span>
+                </div>
+              </div>
+              <!-- Card footer -->
+              <div class="px-4 pb-4">
+                <a [routerLink]="['/subjects', enrollment.subject.id, 'classmates']" class="w-full">
+                  <p-button label="Ver Compañeros" icon="ri-team-line" severity="secondary" size="small" styleClass="w-full" [outlined]="true" />
+                </a>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  }
+
 </div>

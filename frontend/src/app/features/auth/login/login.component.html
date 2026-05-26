@@ -1,20 +1,65 @@
 <p-toast />
-<div class="flex items-center justify-center min-h-screen bg-gray-50">
-  <div class="bg-white p-8 rounded-xl shadow-lg w-full max-w-sm">
-    <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
-      <i class="ri-login-box-line text-primary-600"></i> Iniciar Sesión
-    </h2>
-    <form [formGroup]="form" (ngSubmit)="submit()" class="flex flex-col gap-4">
-      <div class="flex flex-col gap-1">
-        <label class="font-medium">Correo electrónico</label>
-        <input pInputText formControlName="email" type="email" placeholder="correo@ejemplo.com" />
+<div class="flex h-screen">
+
+  <!-- Left: Brand panel -->
+  <div class="hidden lg:flex flex-column justify-content-center align-items-center px-6" style="width: 45%; background: linear-gradient(145deg, #0f172a 0%, #1e3a5f 60%, #1d4ed8 100%);">
+    <div class="flex flex-column align-items-center gap-4 text-center">
+      <div class="flex align-items-center justify-content-center border-round-xl" style="width: 5rem; height: 5rem; background: rgba(255,255,255,0.1); backdrop-filter: blur(8px);">
+        <i class="ri-graduation-cap-fill text-white" style="font-size: 2.4rem;"></i>
       </div>
-      <div class="flex flex-col gap-1">
-        <label class="font-medium">Contraseña</label>
-        <p-password formControlName="password" [feedback]="false" placeholder="Contraseña" />
+      <div>
+        <h1 class="text-white font-bold m-0 mb-3" style="font-size: 2rem; line-height: 1.2;">Registro de<br>Estudiantes</h1>
+        <p class="m-0" style="color: rgba(255,255,255,0.6); font-size: 1rem; line-height: 1.7; max-width: 280px;">
+          Gestiona tus inscripciones y sigue tu progreso académico en un solo lugar.
+        </p>
       </div>
-      <p-button type="submit" label="Iniciar sesión" icon="ri-login-box-line" [loading]="loading" styleClass="w-full" />
-      <p class="text-center text-sm">¿No tienes cuenta? <a routerLink="/register" class="text-primary-600 hover:underline">Regístrate</a></p>
-    </form>
+      <div class="flex flex-column gap-2 mt-2">
+        <div class="flex align-items-center gap-2" style="color: rgba(255,255,255,0.55); font-size: 0.85rem;">
+          <i class="ri-checkbox-circle-fill" style="color: #60a5fa;"></i>
+          <span>Hasta 3 materias por semestre</span>
+        </div>
+        <div class="flex align-items-center gap-2" style="color: rgba(255,255,255,0.55); font-size: 0.85rem;">
+          <i class="ri-checkbox-circle-fill" style="color: #60a5fa;"></i>
+          <span>Máximo 9 créditos académicos</span>
+        </div>
+        <div class="flex align-items-center gap-2" style="color: rgba(255,255,255,0.55); font-size: 0.85rem;">
+          <i class="ri-checkbox-circle-fill" style="color: #60a5fa;"></i>
+          <span>Sin conflictos de horario con profesores</span>
+        </div>
+      </div>
+    </div>
   </div>
+
+  <!-- Right: Login form -->
+  <div class="flex-1 flex flex-column justify-content-center align-items-center surface-0 p-5 overflow-auto">
+    <div class="w-full" style="max-width: 380px;">
+      <!-- Logo for mobile -->
+      <div class="flex align-items-center gap-2 mb-5 lg:hidden">
+        <i class="ri-graduation-cap-fill" style="font-size: 1.6rem; color: var(--primary-color);"></i>
+        <span class="font-bold text-xl text-color">Registro de Estudiantes</span>
+      </div>
+
+      <div class="mb-5">
+        <h2 class="text-color font-bold m-0 mb-2" style="font-size: 1.65rem;">Bienvenido de nuevo</h2>
+        <p class="text-color-secondary m-0 text-sm">Ingresa tus credenciales para continuar</p>
+      </div>
+
+      <form [formGroup]="form" (ngSubmit)="submit()" class="flex flex-column gap-4">
+        <div class="flex flex-column gap-2">
+          <label class="text-color font-semibold text-sm">Correo electrónico</label>
+          <input pInputText formControlName="email" type="email" placeholder="correo@ejemplo.com" class="w-full" />
+        </div>
+        <div class="flex flex-column gap-2">
+          <label class="text-color font-semibold text-sm">Contraseña</label>
+          <p-password formControlName="password" [feedback]="false" placeholder="Contraseña" styleClass="w-full" [inputStyleClass]="'w-full'" />
+        </div>
+        <p-button type="submit" label="Iniciar sesión" icon="ri-login-box-line" [loading]="loading" styleClass="w-full" />
+        <p class="text-center text-sm text-color-secondary m-0">
+          ¿No tienes cuenta?
+          <a routerLink="/register" style="color: var(--primary-color); font-weight: 600; text-decoration: none;">Regístrate aquí</a>
+        </p>
+      </form>
+    </div>
+  </div>
+
 </div>

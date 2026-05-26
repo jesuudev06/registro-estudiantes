@@ -1,0 +1,56 @@
+<aside class="sidebar flex flex-column">
+  <!-- Brand -->
+  <div class="brand-section flex align-items-center gap-3 px-4 py-4">
+    <div class="brand-icon flex align-items-center justify-content-center border-round-lg flex-none">
+      <i class="ri-graduation-cap-fill text-white text-xl"></i>
+    </div>
+    <div>
+      <div class="text-white font-bold" style="font-size: 0.95rem; line-height: 1.2;">Registro de</div>
+      <div class="text-white font-bold" style="font-size: 0.95rem; line-height: 1.2;">Estudiantes</div>
+    </div>
+  </div>
+
+  <!-- Separator -->
+  <div class="nav-separator mx-4"></div>
+
+  <!-- Navigation -->
+  <nav class="flex flex-column gap-1 px-3 py-3 flex-1">
+    <p class="nav-section-label px-2 mb-1 m-0">MENÚ PRINCIPAL</p>
+    <a routerLink="/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{exact:false}" class="nav-link">
+      <i class="ri-dashboard-line"></i>
+      <span>Mi Panel</span>
+    </a>
+    <a routerLink="/enroll" routerLinkActive="active" class="nav-link">
+      <i class="ri-book-open-line"></i>
+      <span>Inscribirse</span>
+    </a>
+    <a routerLink="/students" routerLinkActive="active" class="nav-link">
+      <i class="ri-team-line"></i>
+      <span>Estudiantes</span>
+    </a>
+    <a routerLink="/profile" routerLinkActive="active" class="nav-link">
+      <i class="ri-user-settings-line"></i>
+      <span>Mi Perfil</span>
+    </a>
+  </nav>
+
+  <!-- User section -->
+  <div class="user-section px-3 pb-3">
+    <div class="nav-separator mb-3"></div>
+    <div class="user-card flex align-items-center gap-3 p-3 border-round-lg mb-2">
+      <div class="user-avatar flex align-items-center justify-content-center border-round-circle flex-none">
+        <i class="ri-user-fill text-white" style="font-size: 0.85rem;"></i>
+      </div>
+      <div class="flex-1 overflow-hidden">
+        <div class="text-white font-medium" style="font-size: 0.8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+          {{ auth.currentUser()?.fullName }}
+        </div>
+        <div style="font-size: 0.72rem; color: rgba(255,255,255,0.4);">Estudiante</div>
+      </div>
+    </div>
+    <button (click)="auth.logout()" class="logout-btn flex align-items-center gap-2 w-full border-round-lg cursor-pointer border-none">
+      <i class="ri-logout-box-r-line"></i>
+      <span>Cerrar sesión</span>
+    </button>
+  </div>
+</aside>

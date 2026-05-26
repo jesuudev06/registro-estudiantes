@@ -1,27 +1,76 @@
-<div class="p-6 max-w-2xl mx-auto">
-  <a routerLink="/students">
-    <p-button icon="ri-arrow-left-line" label="Volver" severity="secondary" [text]="true" styleClass="mb-4" />
+<div class="p-4 md:p-5">
+
+  <!-- Back -->
+  <a routerLink="/students" class="flex align-items-center gap-2 mb-4 no-underline text-color-secondary text-sm" style="width: fit-content; cursor: pointer;">
+    <i class="ri-arrow-left-line"></i>
+    <span>Volver a estudiantes</span>
   </a>
 
   @if (student(); as s) {
-    <p-card>
-      <h2 class="text-2xl font-bold flex items-center gap-2">
-        <i class="ri-user-line text-primary-600"></i>
-        {{ s.firstName }} {{ s.middleName }} {{ s.lastName }} {{ s.secondLastName }}
-      </h2>
-      <p class="text-gray-500 mt-1">{{ s.email }}</p>
-      <p-divider />
-      <h3 class="font-semibold mb-3 flex items-center gap-2">
-        <i class="ri-book-2-line text-primary-600"></i> Materias Inscritas
-      </h3>
-      <div class="flex flex-wrap gap-2">
-        @for (subject of s.enrolledSubjects; track subject.id) {
-          <p-tag [value]="subject.name + ' (' + subject.professorName + ')'" severity="info" />
-        }
-        @if (s.enrolledSubjects.length === 0) {
-          <span class="text-gray-400">Sin materias inscritas aún</span>
+    <!-- Profile hero card -->
+    <div class="surface-card border-round-xl shadow-1 overflow-hidden mb-4">
+      <div class="p-5" style="background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);">
+        <div class="flex align-items-center gap-4">
+          <div class="flex align-items-center justify-content-center border-round-circle font-bold text-white flex-none"
+               style="width: 4.5rem; height: 4.5rem; font-size: 1.5rem; background: var(--primary-color); border: 3px solid rgba(255,255,255,0.25);">
+            {{ s.firstName.charAt(0) }}{{ s.lastName.charAt(0) }}
+          </div>
+          <div>
+            <h2 class="text-white font-bold m-0 mb-1" style="font-size: 1.4rem;">
+              {{ s.firstName }} {{ s.middleName }} {{ s.lastName }} {{ s.secondLastName }}
+            </h2>
+            <p class="m-0" style="color: rgba(255,255,255,0.6); font-size: 0.875rem;">{{ s.email }}</p>
+          </div>
+        </div>
+      </div>
+      <div class="px-5 py-3 flex align-items-center gap-3 surface-50">
+        <span class="px-2 py-1 border-round text-xs font-bold text-white" style="background: var(--primary-color);">{{ s.documentType }}</span>
+        <span class="text-color text-sm font-medium">{{ s.documentNumber }}</span>
+        @if (s.phone) {
+          <span class="text-color-secondary text-sm flex align-items-center gap-1">
+            <i class="ri-phone-line"></i> {{ s.phone }}
+          </span>
         }
       </div>
-    </p-card>
+    </div>
+
+    <!-- Enrolled subjects -->
+    <div class="surface-card border-round-xl shadow-1 overflow-hidden">
+      <div class="px-5 py-4 border-bottom-1 surface-border flex align-items-center justify-content-between">
+        <h3 class="text-color font-bold m-0 flex align-items-center gap-2">
+          <i class="ri-book-2-line" style="color: var(--primary-color);"></i>
+          Materias Inscritas
+        </h3>
+        <p-tag [value]="s.enrolledSubjects.length + '/3'" [severity]="s.enrolledSubjects.length === 3 ? 'success' : 'info'" />
+      </div>
+      <div class="p-4">
+        @if (s.enrolledSubjects.length === 0) {
+          <div class="flex flex-column align-items-center justify-content-center py-5 text-center">
+            <i class="ri-book-open-line text-color-secondary text-4xl mb-2"></i>
+            <p class="text-color-secondary text-sm m-0">Sin materias inscritas aún</p>
+          </div>
+        } @else {
+          <div class="flex flex-column gap-3">
+            @for (subject of s.enrolledSubjects; track subject.id) {
+              <div class="flex align-items-center justify-content-between p-3 border-round-lg" style="background: var(--surface-50);">
+                <div class="flex align-items-center gap-3">
+                  <div class="flex align-items-center justify-content-center border-round-lg flex-none" style="width: 2.5rem; height: 2.5rem; background: var(--blue-50, #eff6ff);">
+                    <i class="ri-book-2-line" style="color: var(--primary-color);"></i>
+                  </div>
+                  <div>
+                    <div class="font-semibold text-color text-sm">{{ subject.name }}</div>
+                    <div class="text-color-secondary text-xs flex align-items-center gap-1 mt-1">
+                      <i class="ri-user-star-line"></i> {{ subject.professorName }}
+                    </div>
+                  </div>
+                </div>
+                <span class="font-bold text-sm" style="color: var(--primary-color);">{{ subject.credits }} crd.</span>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    </div>
   }
+
 </div>

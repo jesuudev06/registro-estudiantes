@@ -1,34 +1,104 @@
 <p-toast />
-<div class="p-6 max-w-5xl mx-auto">
-  <h1 class="text-2xl font-bold mb-2 flex items-center gap-2">
-    <i class="ri-book-open-line text-primary-600"></i> Materias Disponibles
-  </h1>
-  <p class="text-gray-500 mb-6">Selecciona hasta 3 materias. No puedes elegir dos materias del mismo profesor.</p>
+<div class="p-4 md:p-5">
 
-  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+  <!-- Header -->
+  <div class="mb-5">
+    <h1 class="text-color font-bold m-0 mb-1" style="font-size: 1.6rem;">Inscribirse en Materias</h1>
+    <p class="text-color-secondary m-0 text-sm">
+      Puedes inscribirte en hasta <strong>3 materias</strong>. No puedes elegir dos materias del mismo profesor.
+    </p>
+  </div>
+
+  <!-- Status bar -->
+  <div class="surface-card border-round-xl p-4 shadow-1 mb-5">
+    <div class="flex align-items-center justify-content-between flex-wrap gap-3">
+      <div class="flex align-items-center gap-4">
+        <div class="flex align-items-center gap-2">
+          <div class="w-2rem h-2rem border-round-circle flex align-items-center justify-content-center" style="background: var(--primary-color);">
+            <span class="text-white font-bold text-sm">{{ myEnrollments().length }}</span>
+          </div>
+          <span class="text-color-secondary text-sm">de 3 materias seleccionadas</span>
+        </div>
+        <div class="flex gap-2">
+          @for (i of [0,1,2]; track i) {
+            <div class="w-2rem h-2rem border-round border-2 flex align-items-center justify-content-center"
+                 [style.background]="i < myEnrollments().length ? 'var(--primary-color)' : 'transparent'"
+                 [style.border-color]="i < myEnrollments().length ? 'var(--primary-color)' : 'var(--surface-300)'">
+              @if (i < myEnrollments().length) {
+                <i class="ri-check-line text-white text-xs"></i>
+              }
+            </div>
+          }
+        </div>
+      </div>
+      @if (myEnrollments().length === 3) {
+        <p-tag value="Inscripción completa" severity="success" icon="ri-checkbox-circle-line" />
+      }
+    </div>
+  </div>
+
+  <!-- Subject grid -->
+  <div class="grid">
     @for (subject of subjects(); track subject.id) {
-      <p-card [styleClass]="isEnrolled(subject.id) ? 'border-2 border-green-400' : ''">
-        <h3 class="font-bold text-lg">{{ subject.name }}</h3>
-        <p class="text-sm text-gray-500 mt-1">
-          <i class="ri-user-star-line"></i> {{ subject.professorName }}
-        </p>
-        <p class="text-primary-600 font-medium mt-1">{{ subject.credits }} créditos</p>
+      <div class="col-12 md:col-6 lg:col-4">
+        <div class="surface-card border-round-xl shadow-1 overflow-hidden h-full flex flex-column"
+             [class.enrolled-card]="isEnrolled(subject.id)"
+             [class.disabled-card]="!isEnrolled(subject.id) && !canEnroll(subject)">
 
-        <ng-template pTemplate="footer">
+          <!-- Status ribbon -->
           @if (isEnrolled(subject.id)) {
-            <div class="flex gap-2 items-center">
-              <p-tag value="Inscrito" severity="success" />
-              <p-button icon="ri-delete-bin-line" severity="danger" size="small" [text]="true"
-                        (onClick)="unenroll(subject.id)" />
+            <div class="px-4 py-2 flex align-items-center gap-2" style="background: #f0fdf4; border-bottom: 2px solid #16a34a;">
+              <i class="ri-checkbox-circle-fill text-sm" style="color: #16a34a;"></i>
+              <span class="font-semibold text-sm" style="color: #16a34a;">Inscrito</span>
+            </div>
+          } @else if (!canEnroll(subject) && myEnrollments().length < 3) {
+            <div class="px-4 py-2 flex align-items-center gap-2" style="background: #fefce8; border-bottom: 2px solid #ca8a04;">
+              <i class="ri-alert-line text-sm" style="color: #ca8a04;"></i>
+              <span class="font-semibold text-sm" style="color: #ca8a04;">Mismo profesor</span>
+            </div>
+          } @else if (myEnrollments().length >= 3 && !isEnrolled(subject.id)) {
+            <div class="px-4 py-2 flex align-items-center gap-2" style="background: var(--surface-100); border-bottom: 2px solid var(--surface-300);">
+              <i class="ri-lock-line text-sm text-color-secondary"></i>
+              <span class="font-semibold text-sm text-color-secondary">Límite alcanzado</span>
             </div>
           } @else {
-            <p-button label="Inscribirse" icon="ri-add-line" size="small"
-                      [disabled]="!canEnroll(subject)"
-                      [loading]="loading() === subject.id"
-                      (onClick)="enroll(subject.id)" />
+            <div class="px-4 py-2 flex align-items-center gap-2" style="background: var(--primary-50, #eff6ff); border-bottom: 2px solid var(--primary-200, #93c5fd);">
+              <i class="ri-add-circle-line text-sm" style="color: var(--primary-color);"></i>
+              <span class="font-semibold text-sm" style="color: var(--primary-color);">Disponible</span>
+            </div>
           }
-        </ng-template>
-      </p-card>
+
+          <!-- Card content -->
+          <div class="p-4 flex flex-column gap-3 flex-1">
+            <h3 class="text-color font-bold m-0" style="font-size: 1rem;">{{ subject.name }}</h3>
+            <div class="flex flex-column gap-2">
+              <div class="flex align-items-center gap-2 text-color-secondary text-sm">
+                <i class="ri-user-star-line"></i>
+                <span>{{ subject.professorName }}</span>
+              </div>
+              <div class="flex align-items-center gap-2 text-sm font-semibold" style="color: var(--primary-color);">
+                <i class="ri-medal-line"></i>
+                <span>{{ subject.credits }} créditos</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card footer -->
+          <div class="px-4 pb-4">
+            @if (isEnrolled(subject.id)) {
+              <p-button label="Desinscribirse" icon="ri-delete-bin-line" severity="danger" size="small" [outlined]="true" styleClass="w-full"
+                        (onClick)="unenroll(subject.id)" />
+            } @else {
+              <p-button label="Inscribirse" icon="ri-add-line" size="small" styleClass="w-full"
+                        [disabled]="!canEnroll(subject)"
+                        [loading]="loading() === subject.id"
+                        (onClick)="enroll(subject.id)" />
+            }
+          </div>
+
+        </div>
+      </div>
     }
   </div>
+
 </div>
