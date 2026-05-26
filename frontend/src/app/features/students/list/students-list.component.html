@@ -9,7 +9,7 @@
            placeholder="Buscar por nombre o documento..." class="w-full" />
   </p-iconfield>
 
-  <p-table [value]="students()" [striped]="true" [paginator]="true" [rows]="10">
+  <p-table [value]="students()" stripedRows [paginator]="true" [rows]="10">
     <ng-template pTemplate="header">
       <tr>
         <th>Nombre</th>

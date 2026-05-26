@@ -12,7 +12,7 @@
       <p>Aún no hay otros estudiantes inscritos en esta materia.</p>
     </div>
   } @else {
-    <p-table [value]="classmates()" [striped]="true">
+    <p-table [value]="classmates()" stripedRows>
       <ng-template pTemplate="header">
         <tr>
           <th><i class="ri-user-line mr-2"></i>Nombre del Estudiante</th>
