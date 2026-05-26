@@ -47,7 +47,7 @@ builder.Services.AddSwaggerGen(c =>
 
 builder.Services.AddCors(options =>
     options.AddDefaultPolicy(policy =>
-        policy.WithOrigins("http://localhost", "http://localhost:4200")
+        policy.WithOrigins("http://localhost:8088", "http://localhost:4200")
               .AllowAnyHeader().AllowAnyMethod()));
 
 var app = builder.Build();
