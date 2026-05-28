@@ -4,5 +4,5 @@ namespace StudentRegistration.Application.Interfaces;
 
 public interface ISubjectService
 {
-    Task<List<SubjectDto>> GetAllAsync();
+    Task<List<SubjectDto>> GetAllAsync(string? search = null);
 }

@@ -57,7 +57,7 @@
     <div class="surface-card border-round-xl p-4 shadow-1 mb-5">
       <div class="flex align-items-center justify-content-between mb-3">
         <span class="font-semibold text-color text-sm">Progreso de créditos</span>
-        <span class="font-bold text-sm" style="color: var(--primary-color);">{{ totalCredits() }} / 9 créditos</span>
+        <span class="font-bold text-sm" style="color: #3b82f6;">{{ totalCredits() }} / 9 créditos</span>
       </div>
       <p-progressbar [value]="(totalCredits() / 9) * 100" [showValue]="false" styleClass="h-1rem border-round-xl" />
     </div>
@@ -83,7 +83,8 @@
           <div class="col-12 md:col-6 lg:col-4">
             <div class="surface-card border-round-xl shadow-1 overflow-hidden h-full flex flex-column">
               <!-- Card top accent -->
-              <div class="p-4 pb-3" style="background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-600, #1d4ed8) 100%);">
+              <div class="p-4 pb-3" style="background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);">
+
                 <div class="flex align-items-center gap-2 mb-1">
                   <i class="ri-book-2-line text-white text-lg"></i>
                   <span class="text-white font-bold text-xs" style="opacity: 0.8;">MATERIA</span>
@@ -97,8 +98,8 @@
                   <span>{{ enrollment.subject.professorName }}</span>
                 </div>
                 <div class="flex align-items-center gap-2 text-sm">
-                  <i class="ri-medal-line" style="color: var(--primary-color);"></i>
-                  <span class="font-semibold" style="color: var(--primary-color);">{{ enrollment.subject.credits }} créditos</span>
+                  <i class="ri-medal-line" style="color: #3b82f6;"></i>
+                  <span class="font-semibold" style="color: #3b82f6;">{{ enrollment.subject.credits }} créditos</span>
                 </div>
               </div>
               <!-- Card footer -->

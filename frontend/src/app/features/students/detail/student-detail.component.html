@@ -12,7 +12,7 @@
       <div class="p-5" style="background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);">
         <div class="flex align-items-center gap-4">
           <div class="flex align-items-center justify-content-center border-round-circle font-bold text-white flex-none"
-               style="width: 4.5rem; height: 4.5rem; font-size: 1.5rem; background: var(--primary-color); border: 3px solid rgba(255,255,255,0.25);">
+               style="width: 4.5rem; height: 4.5rem; font-size: 1.5rem; background: #3b82f6; border: 3px solid rgba(255,255,255,0.25);">
             {{ s.firstName.charAt(0) }}{{ s.lastName.charAt(0) }}
           </div>
           <div>
@@ -24,7 +24,7 @@
         </div>
       </div>
       <div class="px-5 py-3 flex align-items-center gap-3 surface-50">
-        <span class="px-2 py-1 border-round text-xs font-bold text-white" style="background: var(--primary-color);">{{ s.documentType }}</span>
+        <span class="px-2 py-1 border-round text-xs font-bold text-white" style="background: #3b82f6;">{{ s.documentType }}</span>
         <span class="text-color text-sm font-medium">{{ s.documentNumber }}</span>
         @if (s.phone) {
           <span class="text-color-secondary text-sm flex align-items-center gap-1">
@@ -38,7 +38,7 @@
     <div class="surface-card border-round-xl shadow-1 overflow-hidden">
       <div class="px-5 py-4 border-bottom-1 surface-border flex align-items-center justify-content-between">
         <h3 class="text-color font-bold m-0 flex align-items-center gap-2">
-          <i class="ri-book-2-line" style="color: var(--primary-color);"></i>
+          <i class="ri-book-2-line" style="color: #3b82f6;"></i>
           Materias Inscritas
         </h3>
         <p-tag [value]="s.enrolledSubjects.length + '/3'" [severity]="s.enrolledSubjects.length === 3 ? 'success' : 'info'" />
@@ -52,10 +52,10 @@
         } @else {
           <div class="flex flex-column gap-3">
             @for (subject of s.enrolledSubjects; track subject.id) {
-              <div class="flex align-items-center justify-content-between p-3 border-round-lg" style="background: var(--surface-50);">
+              <div class="flex align-items-center justify-content-between p-3 border-round-lg" style="background: #f8fafc;">
                 <div class="flex align-items-center gap-3">
                   <div class="flex align-items-center justify-content-center border-round-lg flex-none" style="width: 2.5rem; height: 2.5rem; background: var(--blue-50, #eff6ff);">
-                    <i class="ri-book-2-line" style="color: var(--primary-color);"></i>
+                    <i class="ri-book-2-line" style="color: #3b82f6;"></i>
                   </div>
                   <div>
                     <div class="font-semibold text-color text-sm">{{ subject.name }}</div>
@@ -64,7 +64,7 @@
                     </div>
                   </div>
                 </div>
-                <span class="font-bold text-sm" style="color: var(--primary-color);">{{ subject.credits }} crd.</span>
+                <span class="font-bold text-sm" style="color: #3b82f6;">{{ subject.credits }} crd.</span>
               </div>
             }
           </div>

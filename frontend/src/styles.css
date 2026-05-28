@@ -1,5 +1,7 @@
+@import url('https://fonts.bunny.net/css?family=albert-sans:400,500,600,700&display=swap');
 @import 'remixicon/fonts/remixicon.css';
 @import 'primeflex/primeflex.css';
+
 
 * {
   box-sizing: border-box;
@@ -8,5 +10,30 @@
 html, body {
   height: 100%;
   margin: 0;
-  font-family: var(--font-family);
+  font-family: 'Albert Sans', sans-serif;
+}
+
+:root {
+  --font-family: 'Albert Sans', sans-serif;
+}
+
+.slot {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 6px;
+  border: 2px solid var(--surface-300);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.slot.filled {
+  background: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+.color-primary{
+  background: var(--primary-color);
 }

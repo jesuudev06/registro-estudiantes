@@ -1,14 +1,13 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { TableModule } from 'primeng/table';
-import { ButtonModule } from 'primeng/button';
 import { TagModule } from 'primeng/tag';
 import { EnrollmentService } from '../services/enrollment.service';
 
 @Component({
   selector: 'app-classmates',
   standalone: true,
-  imports: [TableModule, ButtonModule, TagModule, RouterLink],
+  imports: [RouterLink, TableModule, TagModule],
   templateUrl: './classmates.component.html'
 })
 export class ClassmatesComponent implements OnInit {

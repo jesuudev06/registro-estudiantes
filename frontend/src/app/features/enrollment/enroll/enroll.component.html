@@ -14,27 +14,36 @@
     <div class="flex align-items-center justify-content-between flex-wrap gap-3">
       <div class="flex align-items-center gap-4">
         <div class="flex align-items-center gap-2">
-          <div class="w-2rem h-2rem border-round-circle flex align-items-center justify-content-center" style="background: var(--primary-color);">
-            <span class="text-white font-bold text-sm">{{ myEnrollments().length }}</span>
+          <div class="w-2rem h-2rem border-round-circle flex align-items-center justify-content-center" style="background: var(--secondary-color);">
+            <span class="text-color-secondary font-bold text-sm">{{ myEnrollments().length }}</span>
           </div>
           <span class="text-color-secondary text-sm">de 3 materias seleccionadas</span>
         </div>
-        <div class="flex gap-2">
-          @for (i of [0,1,2]; track i) {
-            <div class="w-2rem h-2rem border-round border-2 flex align-items-center justify-content-center"
-                 [style.background]="i < myEnrollments().length ? 'var(--primary-color)' : 'transparent'"
-                 [style.border-color]="i < myEnrollments().length ? 'var(--primary-color)' : 'var(--surface-300)'">
-              @if (i < myEnrollments().length) {
-                <i class="ri-check-line text-white text-xs"></i>
-              }
-            </div>
-          }
+        <div class="flex gap-2 color-primary">
+          <div class="slot" [class.filled]="myEnrollments().length >= 1">
+            @if (myEnrollments().length >= 1) { <i class="ri-check-line text-white text-xs"></i> }
+          </div>
+          <div class="slot" [class.filled]="myEnrollments().length >= 2">
+            @if (myEnrollments().length >= 2) { <i class="ri-check-line text-white text-xs"></i> }
+          </div>
+          <div class="slot" [class.filled]="myEnrollments().length >= 3">
+            @if (myEnrollments().length >= 3) { <i class="ri-check-line text-white text-xs"></i> }
+          </div>
         </div>
       </div>
       @if (myEnrollments().length === 3) {
         <p-tag value="Inscripción completa" severity="success" icon="ri-checkbox-circle-line" />
       }
     </div>
+  </div>
+
+  <!-- Search -->
+  <div class="mb-4">
+    <p-iconfield>
+      <p-inputicon styleClass="ri-search-line" />
+      <input pInputText [(ngModel)]="searchQuery" (ngModelChange)="onSearch($event)"
+             placeholder="Buscar por materia o profesor..." style="width: 100%; max-width: 28rem;" />
+    </p-iconfield>
   </div>
 
   <!-- Subject grid -->
@@ -63,8 +72,8 @@
             </div>
           } @else {
             <div class="px-4 py-2 flex align-items-center gap-2" style="background: var(--primary-50, #eff6ff); border-bottom: 2px solid var(--primary-200, #93c5fd);">
-              <i class="ri-add-circle-line text-sm" style="color: var(--primary-color);"></i>
-              <span class="font-semibold text-sm" style="color: var(--primary-color);">Disponible</span>
+              <i class="ri-add-circle-line text-sm" style="color: #3b82f6;"></i>
+              <span class="font-semibold text-sm" style="color: #3b82f6;">Disponible</span>
             </div>
           }
 
@@ -76,7 +85,7 @@
                 <i class="ri-user-star-line"></i>
                 <span>{{ subject.professorName }}</span>
               </div>
-              <div class="flex align-items-center gap-2 text-sm font-semibold" style="color: var(--primary-color);">
+              <div class="flex align-items-center gap-2 text-sm font-semibold" style="color: #3b82f6;">
                 <i class="ri-medal-line"></i>
                 <span>{{ subject.credits }} créditos</span>
               </div>

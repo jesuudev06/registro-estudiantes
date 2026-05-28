@@ -5,3 +5,8 @@ export interface Enrollment {
   subject: Subject;
   totalCredits: number;
 }
+
+export interface Classmate {
+  id: number;
+  name: string;
+}

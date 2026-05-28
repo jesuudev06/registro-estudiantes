@@ -1,8 +1,14 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, inject, OnInit, OnDestroy, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { Subject as RxSubject } from 'rxjs';
+import { debounceTime, distinctUntilChanged, switchMap } from 'rxjs/operators';
 import { CardModule } from 'primeng/card';
 import { ButtonModule } from 'primeng/button';
 import { TagModule } from 'primeng/tag';
 import { ToastModule } from 'primeng/toast';
+import { InputTextModule } from 'primeng/inputtext';
+import { IconFieldModule } from 'primeng/iconfield';
+import { InputIconModule } from 'primeng/inputicon';
 import { MessageService } from 'primeng/api';
 import { EnrollmentService } from '../services/enrollment.service';
 import { Enrollment } from '../../../core/models/enrollment.model';
@@ -11,26 +17,47 @@ import { Subject } from '../../../core/models/subject.model';
 @Component({
   selector: 'app-enroll',
   standalone: true,
-  imports: [CardModule, ButtonModule, TagModule, ToastModule],
+  imports: [FormsModule, CardModule, ButtonModule, TagModule, ToastModule, InputTextModule, IconFieldModule, InputIconModule],
   providers: [MessageService],
   templateUrl: './enroll.component.html',
   styleUrl: './enroll.component.css'
 })
-export class EnrollComponent implements OnInit {
+export class EnrollComponent implements OnInit, OnDestroy {
   private enrollmentService = inject(EnrollmentService);
   private messageService = inject(MessageService);
+  private search$ = new RxSubject<string>();
 
   subjects = signal<Subject[]>([]);
   myEnrollments = signal<Enrollment[]>([]);
   loading = signal<number | null>(null);
+  searchQuery = '';
 
   ngOnInit() {
-    this.loadData();
+    this.loadEnrollments();
+    this.enrollmentService.getSubjects().subscribe(s => this.subjects.set(s));
+
+    this.search$.pipe(
+      debounceTime(300),
+      distinctUntilChanged(),
+      switchMap(q => this.enrollmentService.getSubjects(q))
+    ).subscribe(s => this.subjects.set(s));
+  }
+
+  ngOnDestroy() {
+    this.search$.complete();
+  }
+
+  onSearch(value: string) {
+    this.search$.next(value);
+  }
+
+  loadEnrollments() {
+    this.enrollmentService.getMyEnrollments().subscribe(e => this.myEnrollments.set(e));
   }
 
   loadData() {
-    this.enrollmentService.getSubjects().subscribe(s => this.subjects.set(s));
-    this.enrollmentService.getMyEnrollments().subscribe(e => this.myEnrollments.set(e));
+    this.enrollmentService.getSubjects(this.searchQuery).subscribe(s => this.subjects.set(s));
+    this.loadEnrollments();
   }
 
   isEnrolled(subjectId: number): boolean {

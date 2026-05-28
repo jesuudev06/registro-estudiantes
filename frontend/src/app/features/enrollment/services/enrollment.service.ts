@@ -14,8 +14,11 @@ export class EnrollmentService {
     return this.http.get<Enrollment[]>(`${this.api}/enrollments/me`);
   }
 
-  getSubjects() {
-    return this.http.get<Subject[]>(`${this.api}/subjects`);
+  getSubjects(search?: string) {
+    const url = search?.trim()
+      ? `${this.api}/subjects?search=${encodeURIComponent(search.trim())}`
+      : `${this.api}/subjects`;
+    return this.http.get<Subject[]>(url);
   }
 
   enroll(subjectId: number) {

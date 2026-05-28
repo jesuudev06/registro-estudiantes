@@ -10,5 +10,6 @@ namespace StudentRegistration.API.Controllers;
 public class SubjectsController(ISubjectService subjectService) : ControllerBase
 {
     [HttpGet]
-    public async Task<IActionResult> GetAll() => Ok(await subjectService.GetAllAsync());
+    public async Task<IActionResult> GetAll([FromQuery] string? search = null) =>
+        Ok(await subjectService.GetAllAsync(search));
 }
