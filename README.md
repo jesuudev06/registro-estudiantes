@@ -143,10 +143,9 @@ registro_estudiantes/
 
 ## Reglas de negocio
 
-- Un estudiante puede inscribirse en **máximo 3 materias** (9 créditos)
-- No se puede inscribir en **dos materias del mismo profesor**
-- El directorio de estudiantes y sus materias es visible para todos los usuarios autenticados
-- Un estudiante solo puede ver el nombre de sus compañeros de clase.
+1. Un estudiante puede inscribirse en **máximo 3 materias** (9 créditos)
+2. No se puede inscribir en **dos materias del mismo profesor**
+3. Un estudiante solo puede ver el **nombre** de los compañeros que comparten cada una de sus materias, sin acceso a sus perfiles ni datos adicionales
 
 ---
 
