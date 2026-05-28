@@ -15,6 +15,16 @@ Aplicación web de registro académico. Los estudiantes pueden registrarse, insc
 
 ---
 
+## Script SQL
+
+Si prefieres crear la base de datos manualmente sin Docker, el archivo `database/schema.sql` contiene todas las instrucciones para crear las tablas, índices y datos iniciales.
+
+```bash
+mysql -u root -p < database/schema.sql
+```
+
+---
+
 ## Opción 1 — Correr todo con Docker
 
 La forma más rápida. No requiere instalar .NET ni Node.js.
